@@ -1,0 +1,66 @@
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 26px);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(20px, 2.3vw, 32px);
+  color: var(--muted);
+}
+
+.viewport {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 46s linear infinite;
+}
+
+.track ul {
+  --space: clamp(36px, 4.8vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding-right: var(--space);
+  list-style: none;
+}
+
+.track li {
+  display: inline-flex;
+  align-items: center;
+  gap: .52em;
+  font-size: clamp(15px, 1.38vw, 20px);
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.track svg { width: 1.3em; height: 1.3em; }
+.track li[aria-label=".NET"] svg { width: 2.1em; height: 2.1em; }
+
+.marquee button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.marquee button:hover { color: var(--ink); border-color: var(--muted); }
+.track[data-paused="true"] { animation-play-state: paused; }
+
+@media (hover: hover) {
+  .viewport:hover .track { animation-play-state: paused; }
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport { mask-image: none; }
+  .track { animation: none; width: auto; }
+  .track ul { flex-wrap: wrap; justify-content: center; gap: 14px 28px; padding: 0; }
+  .track ul[aria-hidden], .marquee button { display: none; }
+}

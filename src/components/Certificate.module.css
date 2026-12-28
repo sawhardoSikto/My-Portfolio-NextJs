@@ -1,0 +1,85 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1.95;
+  background: linear-gradient(125deg, #1b3354, #121c2c);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.preview img {
+  object-fit: contain;
+  padding: 5%;
+  filter: drop-shadow(0 8px 16px #03091560);
+  transition: transform .35s;
+}
+.preview:hover img { transform: scale(1.05); }
+.preview:focus-visible { outline-offset: -4px; }
+.preview span {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: #0c0e11ed;
+  color: #f5f7fa;
+  border: 1px solid #ffffff36;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(20px, 2.2vw, 32px);
+}
+
+.info h3 { font-size: clamp(20px, 1.8vw, 24px); margin: 10px 0; letter-spacing: -.03em; }
+.info p { color: var(--body); line-height: 1.6; margin-bottom: 20px; font-size: 15px; }
+.info .issuer { color: var(--accent); font-size: 14px; margin: 0; font-weight: 550; }
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+.info .actions { padding-top: 18px; border-top: 1px solid var(--line); }
+.actions a, .actions button { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+.actions a:hover, .actions button:hover { color: var(--accent); }
+.actions button { justify-content: center; font-size: 24px; min-width: 36px; height: 36px; }
+
+.dialog {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  width: min(94vw, 1000px);
+  max-height: 95dvh;
+}
+.dialog::backdrop { background: #030810cf; backdrop-filter: blur(5px); }
+.dialog .actions { padding: 16px 20px; }
+.dialog strong { font-size: 16px; color: var(--ink); }
+.document { position: relative; aspect-ratio: 1.41; max-height: 72dvh; margin: auto; }
+.document img { object-fit: contain; }
+@media (max-width: 420px) {
+  .preview { aspect-ratio: 1.55; }
+  .actions { font-size: 12px; }
+  .info .actions { flex-wrap: wrap; }
+}

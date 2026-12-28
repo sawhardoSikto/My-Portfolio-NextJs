@@ -1,137 +1,39 @@
 .card {
-  padding: 1.5rem;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.4s ease;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  position: relative;
+  padding: clamp(22px, 2.5vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color .25s, transform .25s;
 }
-
-.card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 92, 246, 0.2);
-  border-color: rgba(139, 92, 246, 0.6);
-  z-index: 10;
+.card:hover, .card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  transform: translateY(-3px);
 }
-
-.imageContainer {
-  width: 100%;
-  height: 200px;
-  border-radius: 12px;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-  position: relative;
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-.placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+.category {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  transition: background 0.5s ease;
+  gap: 16px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 550;
 }
-
-.placeholderPattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
-  background-size: 24px 24px;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.placeholderIcon {
-  font-size: 3.5rem;
-  color: var(--accent-teal);
-  z-index: 2;
-  filter: drop-shadow(0 0 20px rgba(22, 242, 179, 0.3));
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.defaultIcon {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  letter-spacing: -2px;
-  background: linear-gradient(to right, var(--accent-teal), #6366f1);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.card:hover .placeholder {
-  background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
-}
-
-.card:hover .placeholderIcon {
-  transform: scale(1.1) rotate(5deg);
-  filter: drop-shadow(0 0 30px rgba(22, 242, 179, 0.6));
-}
-
-.card:hover .placeholderPattern {
-  animation: movePattern 20s linear infinite;
-}
-
-@keyframes movePattern {
-  0% { background-position: 0 0; }
-  100% { background-position: 100px 100px; }
-}
-
-.title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.description {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-  flex: 1;
-}
-
-.tags {
+.category span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.card h3 { margin: 18px 0 12px; font-size: clamp(21px, 1.95vw, 27px); font-weight: 600; letter-spacing: -.04em; }
+.card p { color: var(--body); line-height: 1.68; font-size: 15px; }
+.card ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: 6px 10px;
+  padding-block: 20px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--body);
 }
-
-.tag {
-  background: rgba(139, 92, 246, 0.1);
-  color: var(--accent-primary);
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.link {
-  color: var(--text-primary);
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-}
-
-.link:hover {
-  color: var(--accent-primary);
-}
+.card li { padding: 5px 10px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.links { display: flex; flex-wrap: wrap; margin-top: auto; gap: 24px; padding-top: 10px; }
+.links a { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; font-size: 14px; font-weight: 600; }
+.links a:hover { color: var(--accent); }
+.links svg { width: 16px; height: 16px; }

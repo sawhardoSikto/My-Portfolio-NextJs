@@ -1,13 +1,11 @@
+import { FiArrowUp } from "react-icons/fi";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className="container">
-        <p className={styles.text}>
-          © 2026 Sawhardo Biswas. All rights reserved.
-        </p>
-      </div>
+    <footer className={`container ${styles.footer}`}>
+      <p>© {new Date().getFullYear()} Sawhardo Biswas Sikto</p>
+      <a className="textLink" href="#home">Back to top <FiArrowUp /></a>
     </footer>
   );
 }

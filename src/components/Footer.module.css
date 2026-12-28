@@ -1,12 +1,13 @@
 .footer {
-  margin-top: auto;
-  padding: 2rem 0;
-  text-align: center;
-  border-top: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 30px;
+  font-size: 14px;
+  color: var(--body);
 }
 
-.text {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+@media (max-width: 400px) {
+  .footer, .footer a { font-size: 12px; }
 }

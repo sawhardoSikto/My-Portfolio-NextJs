@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sawhardo Biswas Sikto
 
-## Getting Started
+[Personal portfolio](https://siktobiswas.netlify.app/) built with the Next.js App Router, TypeScript and CSS Modules. The site includes selected projects, experience, research, education and contact details. It ships as a static export with a locally hosted font and portrait.
 
-First, run the development server:
+## Local development
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [https://siktobiswas.netlify.app/](https://siktobiswas.netlify.app/) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Edit the portfolio in `src/app/page.tsx` and the projects, certificates and publications in `src/app/portfolio.ts`. The skill categories and cards live in `src/components/Skills.tsx`. The CV download uses `public/Sawhardo-Biswas-Sikto-CV.pdf`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding a certificate
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Put the original PDF and a PNG preview in `public/certificates/` with matching filenames, such as `course.pdf` and `course.png`. These files will be publicly accessible when deployed.
+2. Add an entry to `certificates` in `src/app/portfolio.ts` with a title, issuer, date, description and `file: "course"` (the filename without its extension).
+3. Check the preview and PDF download at [Certificates](http://localhost:3000/#certificates).
 
-## Learn More
+## Contact and sharing
 
-To learn more about Next.js, take a look at the following resources:
+The contact form posts to FormSubmit for delivery to `siktobiswas@gmail.com`. The mailbox owner must confirm the activation email for the site before delivery starts. Set `SITE_URL` to the public origin before building for another host. After changing the domain, check for another activation email.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The social preview uses `src/app/opengraph-image.jpg`. For deployments at another domain, set `SITE_URL` to the full public site URL before building.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Production
 
-## Deploy on Vercel
+```sh
+npm run lint
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Publish the contents of `out/` on a static host.
