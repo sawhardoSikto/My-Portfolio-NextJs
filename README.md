@@ -30,4 +30,16 @@ npm run lint
 npm run build
 ```
 
-Publish the contents of `out/` on a static host.
+Next.js generates the static site in `out/`. Check that `out/index.html` exists after the build.
+
+### Automatic Netlify deployment
+
+Connect the existing `siktobiswas` project to [sawhardoSikto/My-Portfolio-NextJs](https://github.com/sawhardoSikto/My-Portfolio-NextJs) using [Link repository](https://docs.netlify.com/build/git-workflows/repo-permissions-linking/). Set the production branch to `main` and leave the base directory empty. The root `netlify.toml` runs `npm run build` and publishes `out`.
+
+After linking, push source changes to `main` and check the [deploy log](https://app.netlify.com/projects/siktobiswas/deploys). Netlify builds the site from the repository, so leave `out/` and `.next/` out of Git.
+
+### Manual Netlify deployment
+
+1. Run the build above after each change. On macOS, run `open -R out` to select the folder in Finder.
+2. Open the existing project's [Deploys page](https://app.netlify.com/projects/siktobiswas/deploys) and drag the `out` folder into the deploy drop zone. Netlify publishes its contents directly. Uploading the project root, `public` or `.next` can cause a homepage 404.
+3. Check the deployed file browser for `index.html`, `_next/` and `certificates/` at the top level.
